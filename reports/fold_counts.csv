@@ -1,0 +1,6 @@
+fold,train_rows,test_rows,train_groups,test_groups,test_failures,group_overlap
+1,836,208,530,132,43,0
+2,841,203,532,130,45,0
+3,837,207,529,133,49,0
+4,838,206,528,134,42,0
+5,824,220,529,133,51,0

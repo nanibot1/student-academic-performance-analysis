@@ -1,0 +1,3 @@
+subject,records,mean_grade,failures,failure_rate,zero_grades
+Math,395,10.415190,130,0.329114,38
+Portuguese,649,11.906009,100,0.154083,15

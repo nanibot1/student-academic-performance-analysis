@@ -1,0 +1,13 @@
+{
+  "course_records": 1044,
+  "proxy_groups": 662,
+  "shared_signatures": 366,
+  "cross_subject_join_pairs": 382,
+  "ambiguous_shared_signatures": 8,
+  "within_math_repeated_signatures": 4,
+  "within_portuguese_repeated_signatures": 11,
+  "failures": 230,
+  "zero_final_grades": 53,
+  "math_records": 395,
+  "portuguese_records": 649
+}
