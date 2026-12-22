@@ -1,0 +1,33 @@
+# Phase 2B methodological audit
+
+This is a follow-up portfolio analysis of the publicly opted-in UC San Diego COGS 108 Winter 2024 group project, not a change to the submitted report. The original notebook, path-adjusted copy, supporting notebooks, and CSVs remain unchanged. Cell references are zero-based in the original submitted notebook.
+
+| Finding in the preserved analysis | Impact | Follow-up treatment |
+|---|---|---|
+| Cells 22–34: outer join using 13 demographic attributes, then random choice of subject per matching pair | The keys are not verified student IDs. The source files contain 366 shared signatures and 382 join pairs; eight shared signatures have multiplicity. A many-to-many join can retain both course records for a signature or discard valid data. | Stack all 1,044 course observations; group identical signatures conservatively. Never publish the derived group IDs or assert a unique student count. |
+| Cells 41–42: IQR filter on final grade before modeling | The saved notebook output shows 34 zero grades removed, leaving 642 records from 676. These are valid recorded outcomes, and removing them conditions the evaluation cohort on the target, particularly reducing failure prevalence. | Retain all 53 zero final grades in the full two-course cohort, including all 230 failures. |
+| Cell 80 and cell 95: yes/no recoding repeated | Cell 80 converts support, nursery and aspiration to integers; cell 95 compares the integers to the string 'yes', producing zeros and losing predictors in the predictive stage. | Use raw columns and a fold-local categorical encoder; do not mutate source data. |
+| Cell 95: unseeded shuffle, cell 99: single random 80/20 split without stratification or group constraint | The fixed split seed cannot undo a nondeterministic row order; related records may cross folds. The supporting notebook also uses an arbitrary variable train size and hard-coded slicing. | Five fixed stratified group folds; no group crosses train/validation, each row scored once. |
+| Cell 98 includes absences | The time window for the absence count is unclear; an end-of-year count could be unavailable at earlier prediction time. | Omit absences in both regimes. No-prior-grades scenario excludes G1 and G2; separate grade-informed scenario includes both only when known. Questionnaire dates are not established, so neither is a prospective validation. |
+| Cells 76–78: separate univariate categorical regressions; abstract describes adjustment and sex/location consistency | The saved final report does not substantiate all joint-adjustment and subgroup claims; multiple exploratory tests, selection on G3, and repeated observations undermine simple p-value interpretation. | Joint Dalc/Walc models with explicit covariates, subject indicator, cluster-robust uncertainty, and subject-specific and categorical sensitivity analyses. No causal or subgroup-equivalence claims. |
+| Cells 101–109: single class-weighted SVM; class reports only | Accuracy can obscure failure recall; selected weights and split were exploratory. | Compare majority baseline, standard logistic regression, balanced logistic regression and balanced linear SVM with fixed hyperparameters on identical folds. Report failure recall, precision, F1, pass recall, balanced accuracy, mean fold AUROC/AP and counts. |
+
+## Cohort and estimand
+
+The analysis unit is a course record, not an independently verified individual. No row is removed on the basis of G3. The 13-field signature is an imperfect proxy: identical signatures can belong to different people and different signatures can belong to the same person. Grouping prevents exact-signature overlap, not all possible student overlap. Subject-specific estimates help check whether pooling drives a finding. Two schools and no independent cohort limit generalizability.
+
+## Association analysis
+
+Outcome: G3, 0–20. Dalc and Walc are self-reported ordinal levels, 1–5, not measured quantities of alcohol. The primary descriptive joint OLS model uses both as ordinal linear terms plus school, course, sex, age, address, parental education, parents' cohabitation and family size. These are chosen as contextual covariates, not a proven sufficient confounder set. The model excludes prior grades and possible mediators such as absences and study time. Cluster-robust standard errors use the proxy signature; clustering is approximate and unmeasured within-school correlation may remain (only two schools). Unadjusted joint and categorical models (levels relative to level 1) and separately fitted subject models are sensitivity checks. Confidence intervals and nominal p-values are exploratory, without multiplicity correction; ordinal spacing, linear conditional mean, residual behavior and selection into the sample limit interpretation. Do not use estimates as intervention effects or evidence of causal, subgroup-equivalent, or clinical benefit.
+
+## Prediction design
+
+Failure = G3 < 10; failure is positive class. Use a deliberately restricted feature set derived from original EDA and modeling, with an additional course indicator. No-prior-grades uses neither G1 nor G2; prior-grades-available adds both as a separate comparison, not an early-screening model. No final-grade or target-derived features, row IDs, or proxy group IDs enter X. Data are retrospective: exact availability of self-reported and school-support covariates is unverified. Pipelines fit imputation, scaling, categorical encoding, class weights and model only on the training fold. No hyperparameter or threshold optimization is performed. Threshold metrics combine out-of-fold class predictions; AUROC and average precision are unweighted means of within-fold ranking metrics, avoiding pooling SVM margins from different fits. The majority baseline demonstrates imbalance. Subject-stratified descriptive metrics are not fairness certification. The full dataset was previously explored in the course project, so these are internal re-evaluation estimates, not pristine prospective/external validation. Do not use predictions for individual student decisions.
+
+## Sources
+
+- [UCI Student Performance](https://archive.ics.uci.edu/dataset/320/student-performance) — data definitions, timing of grades and licensing.
+- [StratifiedGroupKFold](https://scikit-learn.org/1.4/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) — non-overlapping group folds.
+- [Scikit-learn data leakage guidance](https://scikit-learn.org/1.4/common_pitfalls.html) — fit transformations within training partitions.
+
+See the original report for scientific background and full contributor statements. The follow-up methodology and new results are separate from the Winter 2024 team work.
