@@ -36,7 +36,7 @@ Read the [complete audit](docs/methodology-audit.md) for exact original cell ref
 
 Without prior grades, the balanced linear SVM achieved the highest observed balanced accuracy (71.3%) among these fixed candidates; failure precision was only 41.8%. Using earlier grades improved retrospective prediction, but assumes those grades are available at inference. The majority classifier had 77.97% raw accuracy and zero failure recall. These are internal validation estimates, not independent confirmation or grounds for student-level decisions.
 
-[Detailed results and reproducibility record](reports/README.md) · [Successful validation run](https://github.com/nanibot1/student-academic-performance-analysis/actions/runs/51010318733)
+[Detailed results and reproducibility record](reports/README.md) · [Successful validation run](https://github.com/jihongcha/student-academic-performance-analysis/actions/runs/51010318733)
 
 ## Run the follow-up
 
@@ -50,7 +50,7 @@ python -m unittest discover -s tests -v
 python -m src.run_analysis --output-dir outputs/run
 ```
 
-The bundled data require no download. Output includes aggregate descriptive tables, regression coefficients and confidence intervals, comparison metrics and fold counts, three plots and a manifest of data checksums, seed and library versions. No row-level predictions, linkage IDs, or model artifacts are exported. [GitHub Actions](https://github.com/nanibot1/student-academic-performance-analysis/actions) runs the analysis and checks repeatability.
+The bundled data require no download. Output includes aggregate descriptive tables, regression coefficients and confidence intervals, comparison metrics and fold counts, three plots and a manifest of data checksums, seed and library versions. No row-level predictions, linkage IDs, or model artifacts are exported. [GitHub Actions](https://github.com/jihongcha/student-academic-performance-analysis/actions) runs the analysis and checks repeatability.
 
 ## Original team work and attribution
 
